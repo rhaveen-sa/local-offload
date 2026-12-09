@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a new tool, option or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: loop
+    attributes:
+      label: The wasteful agent loop
+      description: What does the agent do today that costs turns or tokens? A short transcript or description helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The command, option or behaviour you would like, and its one-line output.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered

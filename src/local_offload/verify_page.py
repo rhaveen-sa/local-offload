@@ -30,6 +30,7 @@ def _short(s: str, n: int = MAX_MSG) -> str:
 def pixel_diff_pct(png_a: bytes | str, png_b: bytes | str) -> float:
     """Percent of pixels that differ (any channel diff > 16). Sizes must match."""
     import io
+
     from PIL import Image, ImageChops
 
     def load(x):
@@ -46,6 +47,7 @@ def pixel_diff_pct(png_a: bytes | str, png_b: bytes | str) -> float:
 
 def save_small_png(png: bytes, path: str) -> str:
     import io
+
     from PIL import Image
 
     img = Image.open(io.BytesIO(png))
@@ -59,7 +61,8 @@ def save_small_png(png: bytes, path: str) -> str:
 def verify(url: str, texts=(), selectors=(), no_console_errors=False, no_failed_requests=False,
            timeout_s: float = 30.0, baseline: str | None = None, max_diff_pct: float = 1.0,
            screenshot_on_fail: str | None = None, viewport=(1280, 800), full_page=False) -> dict:
-    from playwright.sync_api import sync_playwright, Error as PWError
+    from playwright.sync_api import Error as PWError
+    from playwright.sync_api import sync_playwright
 
     t0 = time.monotonic()
     res: dict = {"url": url, "pass": False, "checks": {}}
