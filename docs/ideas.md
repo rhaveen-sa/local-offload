@@ -1,37 +1,37 @@
-# Ideas backlog
+# Ideas
 
-Parked ideas. Each one needs a 1-day test before any build.
+One list of every idea, with its status. Each new idea needs a 1-day test before any build.
 
-## Listing gate (parked 2026-12-09, not needed now)
+## Built
 
-A small local model (about 2B, Q4) checks new apartment or deal listings against personal rules
-before any cloud model sees them: rent limit, district, and German deal-breaker phrases that
-keyword scripts miss ("befristet", "nur mit WBS", "Tauschwohnung", "keine Anmeldung").
-Only matches go on to a cloud model or to the person.
+| Idea | What it does | Date |
+|---|---|---|
+| `wait-until` | Polls a URL, port, file or command locally and returns one line, instead of sleep-and-check turns. | 2026-12-09 |
+| `verify-page` | Checks a page (text, selectors, console errors, failed requests, pixel diff) and returns one PASS/FAIL line, instead of screenshot loops. | 2026-12-09 |
+| Agent rules and `scripts/install.sh` | Puts the rules in `AGENTS.md` into the global instructions of each agent found (Claude Code, Codex, Gemini, Antigravity). Backups and `--uninstall`. | 2026-12-09 |
 
-- Why a model: the deal-breakers hide in free text with many phrasings.
-- Value: fewer cloud chats for shopping, and personal criteria stay on the machine. Can poll all
-  day with `wait-until`.
-- Data: 100 to 200 real listings marked "contact" or "skip". Classification task.
-- 1-day test: 50 marked listings; ready-made 2B model (no training) against a keyword script.
-  Train only if the model wins clearly.
+## Proposed, not started
 
-## Handoff note instead of compaction (weak)
+| Idea | What it does | Why |
+|---|---|---|
+| Local code search | Small local embedding model (for example Semble) answers "where is X in this repo" in one call. | Targets exploration turns (about 6.1% of turn cost) and re-reads of the same files. |
+| Tab tidy (no model) | Script lists Chrome tabs, groups them by site, saves old ones to a markdown file and closes them to free RAM. | Rules are enough; frees memory on a 16 GB machine. |
+| Commit message writer | Ready-made 1 to 2B local model writes the commit message from the diff. Train with Distil Labs only if it is weak. | About 4.1% of turn cost goes to commit and PR text. |
 
-A local model reads a long agent transcript and writes a short "where we are" note, so the person
-can start a fresh session. Targets re-sent context, the largest cost.
+## Parked
 
-- Weak because: transcripts are 100k+ tokens, too long for a 2B model on 16 GB without chunking,
-  and missed details are costly. Few real example notes exist to train on.
-- For now the agent writes the note itself (see AGENTS.md).
+| Idea | Why parked | Date |
+|---|---|---|
+| Listing gate | Small local model checks new apartment or deal listings against personal rules and German deal-breaker phrases ("befristet", "nur mit WBS", "Tauschwohnung") before any cloud model. Not needed now. | 2026-12-09 |
+| Handoff note model | Weak: transcripts are 100k+ tokens, too long for a 2B model on 16 GB. The agent writes the note itself (see `AGENTS.md`). | 2026-12-09 |
+| Local screenshot judge | Weak: `verify-page` already covers most checks with fixed rules. | 2026-12-09 |
+| "Not the task" screenshot cleaner | Weak: hiding chat previews and other windows needs OCR, layout and task context, too hard for 2B. Presidio Image Redactor covers PII words. | 2026-12-09 |
+| "Whose data is it" PII filter | Weak: an allow-list of your own name, email and address does about 80% of it with no model. | 2026-12-09 |
 
-## Local screenshot judge (weak)
+## Declined or stopped
 
-A ready-made small vision model answers "does this page look broken?" after `verify-page`.
-
-- Weak because: `verify-page` already covers most checks with fixed rules. Small extra value.
-
-## Trained `reduce` model (stopped 2026-12-09)
-
-Two teacher evaluations on Distil Labs scored 0.60 and 0.55 (target 0.85). Rule-based tools such as
-snip and rtk already filter command output well. Not pursued.
+| Idea | Reason | Date |
+|---|---|---|
+| Trained `reduce` model | Stopped. Teacher evaluations scored 0.60 and 0.55 (target 0.85). snip, rtk and Squeez already filter command output with rules. | 2026-12-09 |
+| `doc-gate` (document-type privacy check) | Declined. Classifies a file (payslip, tax letter, ID) before an agent reads it. Not wanted now. | 2026-12-09 |
+| Video frame checker | Dropped. Only useful for demo videos. | 2026-12-09 |
