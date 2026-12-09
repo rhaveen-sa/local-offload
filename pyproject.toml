@@ -10,9 +10,30 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 dependencies = []
+authors = [{ name = "Rhaveen Saravanan" }]
+keywords = ["claude-code", "coding-agents", "llm", "token-efficiency", "local-llm", "playwright", "developer-tools"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/rhaveen-sa/local-offload"
+Documentation = "https://rhaveen-sa.github.io/local-offload/"
+Issues = "https://github.com/rhaveen-sa/local-offload/issues"
+Changelog = "https://github.com/rhaveen-sa/local-offload/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 page = ["playwright>=1.40", "pillow>=10"]
+dev = ["ruff>=0.6"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10"]
 
 [project.scripts]
 wait-until = "local_offload.wait_until:main"
@@ -20,3 +41,11 @@ verify-page = "local_offload.verify_page:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E401", "E501", "E702"]

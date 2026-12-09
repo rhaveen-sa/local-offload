@@ -10,8 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 try:
-    import playwright  # noqa: F401
     import PIL  # noqa: F401
+    import playwright  # noqa: F401
     HAVE_DEPS = True
 except ImportError:
     HAVE_DEPS = False
