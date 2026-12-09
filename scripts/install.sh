@@ -17,9 +17,9 @@ backup() { # backup FILE
   mkdir -p "$(dirname "$dest")"; cp -p "$1" "$dest"
 }
 
-strip_block() { # strip_block FILE
+strip_block() { # strip_block FILE [START END]
   [ -f "$1" ] || return 0
-  python3 - "$1" "$START" "$END" <<'PY'
+  python3 - "$1" "${2:-$START}" "${3:-$END}" <<'PY'
 import re, sys
 p, a, b = sys.argv[1:]
 s = open(p).read()
@@ -54,6 +54,7 @@ targets() {
 if [ "$MODE" = "--uninstall" ]; then
   echo "Uninstalling local-offload (backup: $BACKUP)"
   for f in $(targets); do backup "$f"; strip_block "$f"; echo "  block removed: $f"; done
+  backup "$HOME/.zprofile"; strip_block "$HOME/.zprofile" "# local-offload start" "# local-offload end"; echo "  PATH block removed: $HOME/.zprofile"
   if [ -L "$HOME/.claude/skills/local-offload" ]; then rm "$HOME/.claude/skills/local-offload"; echo "  skill link removed"; fi
   command -v uv >/dev/null && uv tool uninstall local-offload >/dev/null 2>&1 && echo "  CLIs removed" || true
   exit 0
@@ -71,7 +72,13 @@ else
 fi
 echo "  CLIs: wait-until, verify-page"
 
-# Make sure ~/.local/bin is on PATH for zsh and bash login shells.
+# Login shells that skip ~/.zshrc (zsh -l -c, used by some agents) read ~/.zprofile.
+PSTART="# local-offload start"; PEND="# local-offload end"
+backup "$HOME/.zprofile"; touch "$HOME/.zprofile"; strip_block "$HOME/.zprofile" "$PSTART" "$PEND"
+printf '%s\n%s\n%s\n' "$PSTART" 'case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac' "$PEND" >> "$HOME/.zprofile"
+echo "  PATH block: $HOME/.zprofile"
+
+# Make sure ~/.local/bin is on PATH for interactive zsh and bash shells.
 for rc in "$HOME/.zshrc" "$HOME/.bashrc"; do
   [ -f "$rc" ] || continue
   grep -q '\.local/bin' "$rc" || { backup "$rc"; echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$rc"; echo "  PATH added: $rc"; }
