@@ -1,0 +1,13 @@
+# Private data: never commit
+data/
+distil/
+models/
+*.jsonl
+*.gguf
+*.safetensors
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__/
+.venv/
