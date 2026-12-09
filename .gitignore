@@ -11,3 +11,6 @@ models/
 .DS_Store
 __pycache__/
 .venv/
+*.egg-info/
+build/
+dist/
