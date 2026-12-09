@@ -17,6 +17,16 @@ Next: `reduce`, a small local model (1 to 2B, trained with Distil Labs) that shr
 
 ## Install
 
+One command sets up the CLIs and the agent rules for every agent it finds:
+
+```bash
+git clone https://github.com/rhaveen-sa/local-offload && cd local-offload
+scripts/install.sh               # needs uv or pipx
+scripts/install.sh --uninstall   # undo
+```
+
+Manual install:
+
 ```bash
 git clone https://github.com/rhaveen-sa/local-offload && cd local-offload
 pip install -e .                 # wait-until
@@ -51,9 +61,27 @@ verify-page --url http://localhost:3000/pricing --baseline baselines/pricing.png
 
 The first run with `--baseline` creates the baseline image. `--json` prints the full result. Exit codes: 0 pass, 1 a check failed, 2 error.
 
-## Use with Claude Code
+## Use with any agent
 
-Copy `skills/local-offload/` into `~/.claude/skills/` (or your project's `.claude/skills/`). The skill tells the agent to call `wait-until` instead of polling and `verify-page` instead of screenshot loops, and to look at a screenshot only when a check fails.
+The rules live in [AGENTS.md](AGENTS.md): wait with `wait-until`, check pages with `verify-page`,
+filter long command output, and start a fresh session with a handoff note once the context passes
+about 150k tokens. They are plain text, so any agent can follow them.
+
+`scripts/install.sh` adds them as a marked block (`<!-- local-offload start/end -->`) to the global
+instructions file of each agent it finds, after a backup to `~/local-offload-backups/<time>/`:
+
+| Agent | File |
+|---|---|
+| Claude Code (CLI and desktop) | `~/.claude/CLAUDE.md`, plus the skill link `~/.claude/skills/local-offload` |
+| Codex | `~/.codex/AGENTS.md` |
+| Gemini CLI, Antigravity | `~/.gemini/GEMINI.md` |
+
+Agents that are not installed are skipped. For another agent, paste the rules block from
+`AGENTS.md` into its instructions file. For one project only, copy `AGENTS.md` into the repo.
+
+For long command output, rule-based filters such as [snip](https://github.com/edouard-claude/snip)
+and [rtk](https://github.com/rtk-ai/rtk) already work well; local-offload does not duplicate them.
+Parked ideas are in [docs/ideas.md](docs/ideas.md).
 
 ## Tests
 

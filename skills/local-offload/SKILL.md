@@ -1,6 +1,6 @@
 ---
 name: local-offload
-description: Use local tools instead of spending model turns on waiting and on screenshot checks. Use when you are about to poll (sleep then check a status, a URL, a port, a file, a CI or deploy run), or about to take a screenshot to see whether a page loaded, shows some text or element, or has console errors.
+description: Use local tools and short-session habits instead of spending model turns on waiting and on screenshot checks. Use when you are about to poll (sleep then check a status, a URL, a port, a file, a CI or deploy run), or about to take a screenshot to see whether a page loaded, shows some text or element, or has console errors.
 ---
 
 # local-offload
@@ -42,6 +42,16 @@ messages, failed requests, the pixel diff, and a screenshot path only when a che
 - Open the screenshot only when it fails and the line does not already tell you why.
 - Take your own screenshots only for real visual judgement (design, spacing, colours) or for
   interaction flows that need clicks.
+
+## Long command output
+
+If `snip` or `rtk` is installed, run noisy commands (tests, builds, installs, git) through it.
+Otherwise filter yourself, for example `| tail -n 40` or `grep -E "FAIL|Error"`.
+
+## Long sessions
+
+When the context passes about 150k tokens, suggest a fresh session. Write a short handoff note
+first: goal, what is done, open items, the exact next command and key file paths.
 
 ## When not to use them
 
