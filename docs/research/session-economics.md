@@ -13,6 +13,8 @@ Measured on 2026-12-09 with `research/session_economics.py` and `research/contex
 - **Cold returns are small.** Cache rewrites after more than 60 minutes idle were 7.5% of cost, and after 5 to 60 minutes another 7.5%. After removing duplicate session files, 49 prompts came after more than an hour idle: 10 status questions, 10 short approvals, 21 follow-ups, 3 new tasks, 5 retries after an error.
 - **Most main-conversation cache writes used the 5-minute TTL** (96M tokens vs 25M at 1 hour), though a subscription defaults to 1 hour. Forcing 1 hour (`promptCacheTtl`) is not a clear win: it would make the frequent short-gap writes 60% dearer.
 
+- **Screen work is small in Claude Code.** Calls that used a browser or computer tool were 2.7% of cost (203 calls in 11 sessions): mostly the person's own localhost and demo pages, then LinkedIn and shopping. Measured with `research/screen_tasks.py`.
+
 ## What this means for local models
 
 A local model can only change what it sees. Output compressors (snip, rtk, Squeez, a trained `reduce`) touch the tool-result share, at most a quarter of the re-sent context. The harness share and the session length are settings and habits, not model tasks.

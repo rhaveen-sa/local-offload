@@ -26,6 +26,7 @@ Measured usage behind these ideas: [docs/research/session-economics.md](research
 
 | Idea | Why parked | Date |
 |---|---|---|
+| Local computer-use agent | Claude hands a whole screen task to a local GUI model (for example Holo3.1-4B, quantized, function calling) through one MCP call and gets one line back. Parked for tokens: screen-tool calls were 2.7% of Claude Code cost in 60 days (203 calls, 11 sessions; mostly checking own localhost or demo pages, which `verify-page` covers). Worth it only for chores Claude never does today because they would cost too much. Similar tools exist: cua MCP, UI-TARS Desktop, Fara-7B. | 2026-12-09 |
 | Cold-return gate | A `UserPromptSubmit` hook and a small local classifier catch prompts sent to a cold, large session. Status questions ("is it done, what is pending") are answered on the Mac from the session log and live git or PR state, without waking the session. Not found anywhere: existing tools warn about the cost or keep the cache warm. Parked because the measured ceiling is about 1% of cost: 10 status prompts in 60 days, 2.7M cache-write tokens. | 2026-12-09 |
 | Listing gate | Small local model checks new apartment or deal listings against personal rules and German deal-breaker phrases ("befristet", "nur mit WBS", "Tauschwohnung") before any cloud model. Not needed now. | 2026-12-09 |
 | Handoff note model | Weak: transcripts are 100k+ tokens, too long for a 2B model on 16 GB. The agent writes the note itself (see `AGENTS.md`). | 2026-12-09 |
