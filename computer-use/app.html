@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Test App</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;margin:0;background:#f6f7f9;color:#222}
+nav{display:flex;gap:8px;padding:14px 24px;background:#1f2937}
+nav button{background:#374151;color:#fff;border:0;padding:10px 18px;border-radius:6px;font-size:16px;cursor:pointer}
+nav button.active{background:#2563eb}
+section{display:none;padding:24px 32px;max-width:700px}
+section.active{display:block}
+h2{margin-top:0}
+input,select{font-size:16px;padding:8px;border:1px solid #bbb;border-radius:5px}
+.row{margin:12px 0}
+label{display:inline-block;width:90px}
+ul{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;margin:6px 0;border-radius:6px;font-size:17px}
+li.done span{text-decoration:line-through;color:#888}
+li input[type=checkbox]{width:22px;height:22px}
+.btn{background:#2563eb;color:#fff;border:0;padding:9px 18px;border-radius:5px;font-size:16px;cursor:pointer}
+table td{padding:8px 14px;background:#fff;font-size:17px}
+#saved{margin-top:20px;padding:12px;background:#e8f5e9;border-radius:6px;display:none}
+</style></head><body>
+<nav>
+ <button data-tab="todos" class="active">Todos</button>
+ <button data-tab="profile">Profile</button>
+ <button data-tab="settings">Settings</button>
+</nav>
+<section id="todos" class="active">
+ <h2>Todo list</h2>
+ <div class="row"><input id="newtodo" placeholder="New todo" style="width:300px"> <button class="btn" id="addbtn">Add</button></div>
+ <ul id="list">
+  <li><input type="checkbox"><span>bread</span></li>
+  <li><input type="checkbox"><span>call bank</span></li>
+ </ul>
+</section>
+<section id="profile">
+ <h2>Profile</h2>
+ <div class="row"><label for="name">Name</label><input id="name" style="width:280px"></div>
+ <div class="row"><label for="email">Email</label><input id="email" style="width:280px"></div>
+ <div class="row"><label for="team">Team</label><select id="team"><option value="">Choose a team</option><option>Design</option><option>Engineering</option><option>Sales</option></select></div>
+ <button class="btn" id="savebtn">Save</button>
+ <div id="saved"></div>
+</section>
+<section id="settings">
+ <h2>Settings</h2>
+ <table>
+  <tr><td>Language</td><td>English</td></tr>
+  <tr><td>Plan</td><td id="plan">Pro Annual 48</td></tr>
+  <tr><td>Region</td><td>EU-West</td></tr>
+ </table>
+</section>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('active'));
+ b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');});
+function bind(li){const cb=li.querySelector('input');cb.onchange=()=>li.classList.toggle('done',cb.checked);}
+document.querySelectorAll('#list li').forEach(bind);
+function add(){const v=document.getElementById('newtodo').value.trim();if(!v)return;
+ const li=document.createElement('li');li.innerHTML='<input type="checkbox"><span></span>';li.querySelector('span').textContent=v;
+ document.getElementById('list').appendChild(li);bind(li);document.getElementById('newtodo').value='';}
+document.getElementById('addbtn').onclick=add;
+document.getElementById('newtodo').onkeydown=e=>{if(e.key==='Enter')add();};
+document.getElementById('savebtn').onclick=()=>{const s=document.getElementById('saved');
+ s.style.display='block';s.dataset.name=document.getElementById('name').value;s.dataset.email=document.getElementById('email').value;s.dataset.team=document.getElementById('team').value;
+ s.textContent='Saved: '+s.dataset.name+' / '+s.dataset.email+' / '+s.dataset.team;};
+</script></body></html>

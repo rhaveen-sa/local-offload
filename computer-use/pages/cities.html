@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cities</title>
+<style>body{font-family:Helvetica,Arial,sans-serif;padding:20px 40px}input{font-size:17px;padding:8px;width:300px}li{padding:6px 0;font-size:17px}</style></head><body>
+<h2>City directory</h2><input id="f" placeholder="Filter cities"><ul id="ul"></ul>
+<script>const C=[["Amsterdam","Netherlands"],["Athens","Greece"],["Barcelona","Spain"],["Bergen","Norway"],["Bologna","Italy"],["Bordeaux","France"],["Bratislava","Slovakia"],["Brno","Czechia"],["Cork","Ireland"],["Dresden","Germany"],["Gdansk","Poland"],["Geneva","Switzerland"],["Ghent","Belgium"],["Graz","Austria"],["Krakow","Poland"],["Leipzig","Germany"],["Lille","France"],["Linz","Austria"],["Lisbon","Portugal"],["Ljubljana","Slovenia"],["Lyon","France"],["Malmo","Sweden"],["Marseille","France"],["Porto","Portugal"],["Riga","Latvia"],["Seville","Spain"],["Tallinn","Estonia"],["Turin","Italy"],["Utrecht","Netherlands"],["Vilnius","Lithuania"]];
+const ul=document.getElementById('ul'),f=document.getElementById('f');
+function r(){const q=f.value.toLowerCase();ul.innerHTML='';C.filter(c=>c[0].toLowerCase().startsWith(q)).forEach(([n,k])=>{const li=document.createElement('li');li.textContent=n+' (country: '+k+')';ul.appendChild(li);});}
+f.oninput=r;r();</script></body></html>
